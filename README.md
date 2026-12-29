@@ -14,6 +14,8 @@
 
 ### BRAT
 
+On iPad, use BRAT with the repository address above. For manual installation, download the release asset whose name ends in `-plugin.zip`. Do not use GitHub's `Code > Download ZIP` archive. The release asset contains `manifest.json`, `main.js`, and `styles.css` at the archive root.
+
 在 Obsidian 安装 BRAT，添加仓库 `vfjy12/yanshan-study-desk`，选择最新版本。
 
 ### 手动安装

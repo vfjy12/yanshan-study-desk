@@ -1,7 +1,7 @@
 {
   "id": "yanshan-study-desk",
   "name": "砚山研习台",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "minAppVersion": "1.6.0",
   "description": "电脑端三模式研习工作台、平板手写卡片与手机听复习，支持从当前库的题库目录按卷复习。",
   "author": "vfjy12",

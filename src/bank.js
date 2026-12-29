@@ -27,6 +27,29 @@ async function bankQuestion(app,path){
  const mark=body.search(/^(?:\?\s*$|\*{0,2}(?:参考)?答案\*{0,2}\s*[：:]|##\s*(?:答案|解析))/m);
  const front=mark<0?body:body.slice(0,mark);
  const back=mark<0?String(m.answer||''):body.slice(mark).replace(/^\?\s*/,'');
+ const frontText=textOnly(front);
+ const optionMatches=[...frontText.matchAll(/^\s*-\s*(?:\*\*)?([A-D])(?:\*\*)?[.．、:]?\s*(.+?)\s*$/gmi)];
+ let stem=frontText,ask='';
+ if(optionMatches.length){
+  const before=frontText.slice(0,optionMatches[0].index).trim();
+  const lines=before.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  ask=lines.pop()||'';stem=lines.join('\n');
+ }
+ const opts=['','','',''];
+ for(const hit of optionMatches){const index='ABCD'.indexOf(hit[1].toUpperCase());if(index>=0)opts[index]=hit[2]}
+ const answer=String(m.answer||'').trim().toUpperCase().match(/[ABCD]/)?.[0]||'';
+ const question={
+  stem:stem||frontText,
+  ask:ask||String(m.title||file.basename),
+  opts,
+  key:Math.max(0,'ABCD'.indexOf(answer)),
+  tags:Array.isArray(m.topics)?m.topics.map(String):[String(m.question_type||m.module||'')].filter(Boolean),
+  why:opts.map(()=>textOnly(back)),
+  type:String(m.question_type||m.module||m.major_module||'题目'),
+  module:String(m.major_module||m.module||''),
+  paper:String(m.paper_title||m.paper_id||''),
+  questionNo:+m.question_no||0
+ };
  if(!front.trim())throw Error('没有找到题干，请打开原笔记核对');
  let count=0;
  async function parts(input){
@@ -50,5 +73,6 @@ async function bankQuestion(app,path){
   const tail=textOnly(input.slice(start));if(tail)result.push({text:tail});
   return result
  }
- return {title:String(m.title||file.basename),front:await parts(front),back:await parts(back||'原笔记没有提供答案。')}
+ return {title:String(m.title||file.basename),front:await parts(front),question,back:await parts(back||'原笔记没有提供答案。')}
 }
+

@@ -23,7 +23,7 @@ swap("pdfOp12('ink','delete',IDBKeyRange.bound(f.pdfKey+':',f.pdfKey+':\\uffff')
 swap("href=\"./'+guideZip14+'\" download","href=\"https://github.com/vfjy12/yanshan-study-desk/releases/latest/download/web-clipper.zip\" target=\"_blank\" rel=\"noopener noreferrer\"");
 swap('<button type="button" data-x="themes17"','<button type="button" id="portable18">题库复习</button><button type="button" data-x="themes17"');
 swap('function cardData6(kind,target){',"function cardData6(kind,target){if(kind==='库内题目')return [db.bankTitles18?.[target]||target.split('/').pop(),'可在头图「题库复习」中打开库内原题和解析。'];");
-swap('init6();\n// MORE',read('touch.js')+'\n'+read('organize.js')+'\ninit6();\ninitTouch18();\nready18=true;post18("ready");\n// MORE');
+swap('init6();\n// MORE',read('touch.js')+'\n'+read('organize.js')+'\n'+read('bank-desk.js')+'\ninit6();\ninitTouch18();\nready18=true;post18("ready");\n// MORE');
 new vm.Script(html.slice(html.indexOf('<script>')+8,html.lastIndexOf('</script>')));
 const main="'use strict';\nconst PAGE="+JSON.stringify(html)+';\n'+read('bank.js')+'\n'+read('plugin.js');
 new vm.Script(main);
