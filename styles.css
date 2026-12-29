@@ -1,0 +1,8 @@
+.workspace-leaf-content[data-type="yanshan-study-desk"] .view-content.ysd-host {
+ position:relative; display:flex; flex-direction:column; min-width:0; height:100%; padding:0; overflow:hidden; background:#eef1e3;
+}
+.ysd-host .ysd-frame{display:block;width:100%;min-height:0;flex:1;border:0;background:#eef1e3}
+.ysd-host .ysd-warning{padding:10px 14px;color:#823623;background:#fff2d8;line-height:1.5;font-size:14px}
+.ysd-host .ysd-warning:empty{display:none}
+.ysd-host .ysd-warning button{margin-inline-start:10px}
+.ysd-host .ysd-loading{color:#226456;padding:20px;position:absolute;inset:0;display:grid;place-content:center;pointer-events:none;font-size:15px}

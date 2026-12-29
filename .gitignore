@@ -1,0 +1,6 @@
+node_modules/
+.npm-cache/
+qa18-profile/
+test18.html
+fixture18.js
+shot18-*.png

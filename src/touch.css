@@ -1,0 +1,95 @@
+body.using18 #workspace,body.using18 #inkTools,body.using18 #penPanel16,body.using18 #trace17{visibility:hidden!important;pointer-events:none!important}
+#touch18{position:fixed;inset:0;z-index:155;background:var(--bg);color:var(--body);font:16px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;display:flex;flex-direction:column;overflow:hidden;padding:max(9px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));user-select:text;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+#touch18 :is(button,input,textarea,select){border:1px solid var(--line);min-height:44px;min-width:0;font:inherit;font-size:15px;line-height:1.45;border-radius:10px;background:var(--canvas);color:var(--body);padding:8px 12px}
+#touch18 button{display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;user-select:none;font-weight:550}
+#touch18 button:active{transform:scale(.98)}
+#touch18 button:disabled{opacity:.48}
+#touch18 button svg{width:20px;height:20px;flex:none}
+#touch18 small{display:block;font-size:13px;color:var(--dim);font-weight:450}
+#touch18 .hero18{flex:none;background-position:61% center;background-size:cover;display:flex;align-items:center;justify-content:space-between;background-color:var(--art);padding:13px 19px;border-radius:16px;border:1px solid var(--edge)}
+#touch18 .hero18 b{font:700 21px/1.28 "Songti SC","SimSun",serif;letter-spacing:.06em}
+#touch18 .hero18 small{margin-top:4px;font-weight:550}
+#touch18 .hero18 .thin18{font-size:13px;background:var(--canvas);min-height:39px}
+#touch18 .tabs18,#touch18 .mode18,#touch18 .transport18,#touch18 .sets18,#touch18 .search18,#touch18 .meta18{display:flex;align-items:center;gap:9px}
+#touch18 .tabs18{justify-content:center;margin:5px 0;flex:none}
+#touch18 .tabs18 button,#touch18 .thin18,#touch18 .source18{background:none;border:0;color:var(--jade)}
+#touch18 .source18{min-height:30px;font-size:13px}
+#touch18 .mode18{margin-bottom:8px}
+#touch18 .mode18 button{border:none;background:transparent;font-size:16px}
+#touch18 .mode18 .on18,#touch18 .on18{background:var(--wash);color:var(--jade)}
+#touch18 .split18{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,34%);min-height:0;flex:1;gap:12px;max-width:1300px;width:100%;margin:auto}
+#touch18 :is(.study18,#aside18){min-height:0;background:var(--canvas);border:1px solid var(--edge);border-radius:16px;padding:clamp(14px,2vw,29px);display:flex;flex-direction:column;gap:9px;overflow:auto;overscroll-behavior:contain}
+#touch18 .meta18{justify-content:space-between;flex:none}
+#touch18 .meta18 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--dim)}
+#touch18 .meta18 small{flex:none;font-variant-numeric:tabular-nums}
+#touch18 .line18{height:4px;flex:none;background:var(--line);border-radius:4px}
+#touch18 .line18 i{display:block;background:var(--jade);height:100%;border-radius:4px}
+#touch18 #content18{flex:1;overflow:auto;overscroll-behavior:contain;min-height:125px;overflow-wrap:anywhere;padding:0 5px 12px;outline:none}
+#touch18 #content18 h2{font:700 clamp(23px,2.3vw,32px)/1.5 "Songti SC","SimSun",serif;margin:12px 0 16px;text-wrap:pretty}
+#touch18 #content18 .text18{white-space:pre-wrap;line-height:1.85;font-size:clamp(17px,1.7vw,21px)}
+#touch18 #content18 .figure18,#touch18 #content18 figure img{max-width:100%;display:block;margin:12px auto}
+#touch18 .formula18{max-width:100%;max-height:55px;vertical-align:middle}
+#touch18 .badge18{color:var(--warm);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+#touch18 .answer18{background:var(--ice);border-left:3px solid var(--jade);padding:14px 16px;margin:20px 0 0}
+#touch18 .answer18 b{display:block;color:var(--jade);margin-bottom:6px}
+#touch18 .say18{padding:12px 14px;background:var(--wash);color:var(--jade);border-radius:10px;margin:22px 0 6px;font-size:17px}
+#touch18 #bar18{flex:none}
+#touch18 .sets18{justify-content:center;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+#touch18 .sets18 :is(label,select,button){font-size:14px;padding-inline:5px;white-space:nowrap}
+#touch18 .transport18{justify-content:center;gap:6px}
+#touch18 .transport18 button{min-height:58px;flex:1;padding:5px;font-size:16px}
+#touch18 .transport18 .arrow18{flex:0 0 50px;border:none;background:var(--ice);color:var(--jade)}
+#touch18 button.cta18{background:var(--jade);color:white;border-color:transparent;font-weight:600}
+#touch18 .transport18 .cta18:not(:only-child),#touch18 .transport18 .grade18{flex-direction:column;gap:0}
+#touch18 .transport18 button#speak18{flex-direction:row;gap:10px;font-size:19px;max-width:300px}
+#touch18 .transport18 .cta18 small{color:inherit}
+#touch18 #voice18{text-align:center;font-size:12px;margin-top:8px}
+#touch18 .finished18{text-align:center;padding-top:8vh}
+#touch18 .finished18 button{display:block;width:100%;max-width:280px;margin:14px auto}
+#touch18 .note18{width:100%}
+#touch18 .note18 textarea{margin:15px 0;outline-color:var(--jade);display:block;width:100%;height:clamp(98px,17vh,255px);border-color:var(--line);font-size:16px;background:var(--ice);resize:vertical}
+#touch18 .note18 .meta18 button{font-size:14px;background:transparent;color:var(--dim);border:none;padding:4px 5px}
+#touch18 .note18 .meta18 b{margin-right:auto}
+#touch18 canvas{display:block;width:100%;height:auto;touch-action:none;border-radius:10px;border:1px solid var(--edge);color:var(--ink);background:radial-gradient(var(--edge) .9px,transparent 1px) 0 0/16px 16px var(--sheet)}
+#touch18 .noteKey18{display:none;margin-left:auto}
+#touch18 #sheet18{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:stretch;background:#0e251e40;z-index:10}
+#touch18 #sheet18 section{width:min(440px,100%);max-height:100%;border-radius:18px 0 0 18px;display:flex;flex-direction:column;gap:12px;background:var(--canvas);padding:18px 18px max(20px,env(safe-area-inset-bottom));box-shadow:-5px 0 34px #18342f20}
+#touch18 #listHost18{overflow:auto;overscroll-behavior:contain;min-height:0}
+#touch18 .item18{display:flex;text-align:left;justify-content:space-between;width:100%;margin:5px 0 9px;overflow-wrap:anywhere;padding:12px;font-size:16px}
+#touch18 .hist18{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#touch18 .search18{position:sticky;top:0;padding-bottom:10px;background:var(--canvas)}
+#touch18 .search18 input{flex:1;font-size:16px}
+#touch18 h3{margin:14px 0 12px}
+#touch18[data-device=phone] .split18{grid-template-columns:1fr;max-width:660px}
+#touch18[data-device=phone] #aside18{display:none}
+#touch18[data-device=phone] .noteKey18{display:inline-flex}
+@media(max-width:719px){
+ #touch18 .split18{grid-template-columns:1fr}
+ #touch18 #aside18{display:none}
+ #touch18 .noteKey18{display:inline-flex}
+ #touch18 .hero18{padding:11px 14px}
+ #touch18 .tabs18{justify-content:space-around;gap:0;margin:1px 0}
+ #touch18 .tabs18 button,#touch18 .mode18 button{padding:6px;gap:3px;font-size:15px}
+ #touch18 .mode18{gap:4px;margin:0}
+ #touch18 .study18{padding:12px;gap:8px}
+ #touch18 #sheet18{align-items:flex-end}
+ #touch18 #sheet18 section{max-height:90%;width:100%;border-radius:20px 20px 0 0}
+ #touch18 .transport18 button{font-size:14px;padding-inline:2px}
+ #touch18 .transport18 .arrow18{flex-basis:36px}
+ #touch18 .transport18 small{font-size:11px}
+ #touch18 .sets18{justify-content:space-between}
+ #touch18 .sets18 :is(label,select,button){padding-inline:2px;font-size:13px}
+ #mountains .row #portable18{display:inline-flex}
+}
+@media(max-height:540px){
+ #touch18 .hero18{display:none}
+ #touch18 .mode18 button,#touch18 .tabs18 button{min-height:36px;padding-block:2px}
+ #touch18 .study18{padding:9px;gap:5px}
+}
+@media(max-width:930px){
+ #mountains .row button{padding:4px 5px}
+ #mountains #today17{max-width:calc(100% - 210px);padding-right:10px}
+ #today17 .seal17{display:none}
+}
+@media(max-width:700px){#mountains .row #themes17,#mountains .row #fileBtn,#mountains .row #reset{display:none}#mountains #today17{max-width:calc(100% - 80px)}}
+@media(max-width:520px){#mountains #today17 .next17,#mountains #today17 .weekTrack17{display:none}#mountains #today17 button{padding-inline:3px}}
