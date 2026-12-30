@@ -77,6 +77,12 @@ async function drawer18(name){
  if(name==='目录'||name==='题库'){
   const bank=name==='题库';
   host.innerHTML='<div class="search18"><input type="search" id="filter18" placeholder="'+(bank?'按地区、年份或卷名查找':'查找本轮卡片')+'" aria-label="筛选">'+(bank?tButton18('refresh','刷新'):'')+'</div><div id="list18">正在读取…</div>';
+  if(bank){
+   const current=weekTasks20(today());
+   host.insertAdjacentHTML('afterbegin','<div class="weekly20">'+tButton18('plans20','本周任务'+(current.length?' · '+current.filter(finished20).length+'/'+current.length:''),'thin18')+
+   ['read','guess','exam'].filter(m=>current.some(t=>t.mode19===m)).map(m=>tButton18('study20:'+m,modes[m]+' ›','on18')).join('')+
+   tButton18('sync20','资料同步','thin18')+'</div>')
+  }
   if(bank&&!d.bank){
    try{d.bank=await ask18('bank')}catch(e){if(layer.isConnected)$('#list18').textContent=e.message;return}
   }
@@ -86,6 +92,9 @@ async function drawer18(name){
 async function tap18(key,button){
  const d=touch18,[op,v]=key.split(':'),index=+v;
  switch(op){
+  case 'study20':show18('desk');return openMode20(v);
+  case 'plans20':show18('desk');taskBoard20();return;
+  case 'sync20':closeSheet18();return libraryDialog20();
   case 'plan19':show18('desk');day=today();enter6('agenda','plan');return;
   case 'start19':{
    const group=d.bank[index];if(!group)return;

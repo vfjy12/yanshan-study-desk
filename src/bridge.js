@@ -5,7 +5,7 @@ let serial18=0,ready18=false;
 function ask18(op,args){
  return new Promise((resolve,reject)=>{
   const id=++serial18;
-  const timer=setTimeout(()=>{pending18.delete(id);reject(Error('等待超时，请确认文件已同步到本机。'))},35000);
+  const timer=setTimeout(()=>{pending18.delete(id);reject(Error('等待超时，请确认文件已同步到本机。'))},op==='library20'?600000:35000);
   pending18.set(id,{resolve,reject,timer});post18(op,args,id)
  })
 }

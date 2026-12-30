@@ -11,7 +11,7 @@ function block(a,b,x){
  if(i<0||j<i)throw Error('Missing block '+a);
  html=html.slice(0,i)+x+'\n'+html.slice(j)
 }
-swap('</style>',read('touch.css')+'\n'+read('study.css')+'\n</style>');
+swap('</style>',read('touch.css')+'\n'+read('study.css')+'\n'+read('desk20.css')+'\n</style>');
 swap('<script>','<script>\n'+read('bridge.js')+'\n');
 block("const baseKey='study-layout-06'","const db=Object.assign","const saved=boot18.study;");
 block('function save(){try{localStorage','const btn=',"function save(){try{post18('save',bankSnapshot19());return true}catch{msg('无法保存当前进度。');return false}}");
@@ -23,9 +23,9 @@ swap("pdfOp12('ink','delete',IDBKeyRange.bound(f.pdfKey+':',f.pdfKey+':\\uffff')
 swap("href=\"./'+guideZip14+'\" download","href=\"https://github.com/vfjy12/yanshan-study-desk/releases/latest/download/web-clipper.zip\" target=\"_blank\" rel=\"noopener noreferrer\"");
 swap('<button type="button" data-x="themes17"','<button type="button" id="portable18">题库复习</button><button type="button" data-x="themes17"');
 swap('function cardData6(kind,target){',"function cardData6(kind,target){if(kind==='库内题目')return [db.bankTitles18?.[target]||target.split('/').pop(),'可在头图「题库复习」中打开库内原题和解析。'];");
-swap('init6();\n// MORE',read('touch.js')+'\n'+read('organize.js')+'\n'+read('bank-desk.js')+'\n'+read('study.js')+'\n'+read('schedule.js')+'\ninit6();\ninitTouch18();\nready18=true;post18("ready");\n// MORE');
+swap('init6();\n// MORE',['touch.js','organize.js','bank-desk.js','study.js','schedule.js','goals.js','desk20.js'].map(read).join('\n')+'\ninit6();\ninitTouch18();\ninitDesk20();\nready18=true;post18("ready");\n// MORE');
 new vm.Script(html.slice(html.indexOf('<script>')+8,html.lastIndexOf('</script>')));
-const main="'use strict';\nconst PAGE="+JSON.stringify(html)+';\n'+read('bank.js')+'\n'+read('plugin.js');
+const main="'use strict';\nconst PAGE="+JSON.stringify(html)+';\n'+read('bank.js')+'\n'+read('library.js')+'\n'+read('plugin.js');
 new vm.Script(main);
 fs.writeFileSync('main.js',main);
 console.log('Built',main.length,'characters');

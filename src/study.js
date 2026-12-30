@@ -123,6 +123,6 @@ paper.addEventListener('click',e=>{
  }
  const row=b.closest('.line19'),el=row.querySelector('textarea'),wrap=el.parentElement;
  if('hand19' in d)return writeField16(el);
- wrap.hidden=!wrap.hidden;b.setAttribute('aria-expanded',String(!wrap.hidden));
- if(!wrap.hidden){fitNote19(el);el.focus();el.scrollIntoView({block:'nearest'})}
+ wrap.hidden=false;b.setAttribute('aria-expanded','true');
+ fitNote19(el);el.scrollIntoView({block:'nearest'});writeField16(el)
 });

@@ -10,8 +10,11 @@ function bankSnapshot19(){
 }
 function bankCurrentState18(){
  if(!bankDesk18.active)return;
- const answeredKeys=Object.fromEntries(Object.keys(db.examAnswers12||{}).map(i=>[i,qs[i]?.key]));
- (db.bankAttempts18??={})[bankDesk18.attemptKey]={...bankFields19(),index19:n,answeredKeys}
+ const resolved=new Set(Object.keys(db.examAnswers12||{}));
+ for(const a of [db,...Object.values(db.parked16||{})])for(const i of Object.keys(a.answers||{}))resolved.add(i);
+ const answeredKeys=Object.fromEntries([...resolved].map(i=>[i,qs[i]?.key]));
+ const answeredPaths20=Object.fromEntries([...new Set([...resolved,...Object.keys(db.types||{})])].map(i=>[i,qs[i]?.bankTarget]));
+ (db.bankAttempts18??={})[bankDesk18.attemptKey]={...bankFields19(),index19:n,answeredKeys,answeredPaths20}
 }
 function bankGroups19(scope){
  if(scope==='paper')return bankDesk18.groups;
@@ -27,6 +30,7 @@ function bankGroups19(scope){
 function bankRowsForScope18(){return bankGroups19(bankDesk18.scope)}
 function bankSetQuestions18(rows,title,key,task=null){
  if(!rows?.length)return msg('这个筛选范围里没有题目。');
+ picking17=false;closePick17();inkTool16='书写';mouseInk20=false;
  if(!bankDesk18.base)bankDesk18.base={qs:qs.slice(),titles:titles11.slice(),parts:parts11.slice(),topic,mode,index:n,state:bankFields19()};
  bankCurrentState18();
  const attemptKey=task?'task:'+task.id:key;
@@ -38,14 +42,14 @@ function bankSetQuestions18(rows,title,key,task=null){
  const initial={attempt16:desired,examSubmitted12:false,examResult12:null,testStart16:0,lastExamReview16:false,penRound16:0};
  for(const k of bankStateKeys18)db[k]=saved[k]??(k in initial?initial[k]:{});
  activate16(desired,true);mode=desired;
- if(mode==='exam'){examStarted6=db.testStart16||Date.now();db.testStart16=examStarted6;grid.classList.remove('shutLeft')}
+ if(mode==='exam'){examStarted6=db.testStart16||Date.now();db.testStart16=examStarted6;if(!portrait19())grid.classList.remove('shutLeft')}
  else clearInterval(examClockTick6);
  n=Math.max(0,Math.min(saved.index19||0,qs.length-1));
  if(task&&task.done<task.qty&&db.answers[n]!=null){const next=qs.findIndex((_,i)=>db.answers[i]==null);if(next>=0)n=next}
  topic=parts11[n];
  if(tablet19())setBottom19(false);
  prevQuestion=-1;prevHtml='';undoStack=[];reset11();save();render(true);paper.scrollTop=0;
- if(portrait19())grid.classList.add('shutRight')
+ if(tablet19())grid.classList.add('shutRight')
 }
 function bankExit18(){
  const base=bankDesk18.base;if(!base)return;
@@ -120,6 +124,7 @@ function bankRenderBottom18(){
  filter.innerHTML='<div class="bankScopeButtons18">'+buttons+'</div><select id="bankPick18" aria-label="题库范围"><option value="">'+(!d.ready?'正在读取题库…':groups.length?(d.scope==='module'?'选择模块':'选择试卷'):'题库暂无题目')+'</option>'+options+'</select>'+
   (d.active?'<button type="button" data-bank-exit18>示例</button>':'')+'<button type="button" data-refresh19 aria-label="刷新题库" title="刷新题库">↻</button>';
  bottom.replaceChildren(line,filter);bottom.classList.add('hasBankFilter18');
+ modeBar20();
  $('#handle19').title=d.active?d.currentTitle+' · '+(n+1)+' / '+qs.length:'底栏';
  if(!d.ready&&!d.loading)loadBankGroups18()
 }
@@ -135,12 +140,12 @@ function initBankDesk18(){
  button.setAttribute('aria-controls','bottom');document.body.append(button);setBottom19(true);
  let portrait=null;
  function orient(){
-  const next=portrait19();
+ const next=portrait19();
   document.body.classList.toggle('pad19',tablet19());
   document.body.classList.toggle('portrait19',next);
   if(portrait!==next){
    if(next){grid.classList.add('shutLeft','shutRight')}
-   else if(portrait)grid.classList.remove('shutRight');
+   else if(tablet19())grid.classList.add('shutRight');
    portrait=next
   }
  }

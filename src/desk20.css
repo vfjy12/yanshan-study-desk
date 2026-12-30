@@ -1,0 +1,102 @@
+/* Both side panels take a real grid column. No floating cover over an active paper. */
+body.portrait19 #workspace{--main:clamp(54px,7.4vw,66px);--railw:clamp(185px,27vw,232px);--asideW:clamp(245px,38vw,354px)}
+body.portrait19 #workspace:has(.shutRight){--asideW:34px}
+body.portrait19 #workspace:has(.shutLeft){--railw:var(--main)}
+body.portrait19 #workspace #grid:not(.shutRight) #right{
+ position:relative;inset:auto;grid-column:3;grid-row:2;width:100%;max-width:100%;box-shadow:none;z-index:auto
+}
+body.pad19 #workspace #grid:not(.shutLeft) #left{position:relative;width:100%;max-width:100%;box-shadow:none}
+body.pad19 #workspace #grid:not(.shutLeft) #leftMain{grid-template-columns:var(--main) minmax(0,1fr)}
+body.pad19 #workspace #right #pages{overflow-x:auto;justify-content:flex-start}
+body.pad19 #workspace #right #pages button{flex:1 0 auto;min-height:40px}
+body.pad19 #workspace #right #auxContent,body.pad19.manage #workspace #right #helper{padding:10px 12px 30px}
+body.pad19 #workspace #right .spaced,body.pad19 #workspace #center .region .spaced{flex-wrap:wrap}
+body.pad19 #workspace #rightTop{gap:4px;padding:4px 8px;min-height:46px}
+body.pad19 #rightTop #topicLabel{display:none}
+body.pad19 #workspace #rightTop #setBtn{margin-left:auto}
+body.pad19 #workspace .choice>button:first-child{min-width:0;overflow-wrap:anywhere}
+body.pad19 #workspace #paper .region{min-width:0;max-width:100%;overflow-wrap:anywhere}
+body.pad19 #workspace #paper .region .choice{min-width:0}
+body.pad19 #paper #scratchPad,body.pad19 #auxContent canvas{max-width:100%}
+body.pad19 #workspace .region .inlineNote19{flex-wrap:wrap}
+body.pad19 #workspace .region .inlineNote19 textarea{min-width:104px}
+body.pad19 #workspace #paper .line19{grid-template-columns:minmax(0,1fr) 38px}
+body.pad19 #paper .penLine19{width:38px;height:38px;touch-action:manipulation}
+body.pad19 #paper .penLine19 svg{width:18px;height:18px;pointer-events:none}
+body.portrait19 #touch18[data-device=pad] .split18.showNotes19:has(#cardRail19){grid-template-columns:minmax(0,1fr) 34px min(37vw,330px)}
+body.portrait19 #touch18 .showNotes19 #cardRail19+#aside18{position:relative;inset:auto;width:100%;min-width:0;padding:12px;box-shadow:none}
+body.portrait19 #touch18 .showNotes19 .study18{min-width:0;padding-inline:10px}
+body.pad19 #workspace #studio,body.pad19 #workspace #right{min-width:0}
+body.pad19 #workspace #right .input>*{min-width:0}
+@media(max-width:760px){
+ body.pad19 #workspace{--main:54px;--railw:188px;--asideW:min(40vw,270px)}
+ body.pad19 #workspace:has(.shutRight){--asideW:32px}
+ body.pad19 #workspace:has(.shutLeft){--railw:var(--main)}
+ body.pad19 #workspace #right{height:auto;max-height:none}
+}
+#paper .layer16.drawing16{pointer-events:none}
+#paper .surface16:has(.drawing16) [data-area]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#paper .surface16 .inlineNote19 textarea{user-select:text;-webkit-user-select:text;touch-action:auto}
+#inkTools button,#more16 button,#pick17 button,#paper .penLine19{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.pad19 #inkTools[role=toolbar] #mini{min-width:36px;min-height:40px}
+body.pad19 #inkTools[role=toolbar] .penItem16{min-width:44px;min-height:48px}
+body.pad19 #inkTools[role=toolbar] #tools16{gap:4px}
+body.pad19 #pick17 button{min-height:38px}
+body.pad19 #workspace #paper .regionTop{gap:6px}
+body.pad19 #right .pad{min-width:0}
+body.pad19 #right .pad canvas{width:100%;height:auto}
+body.pad19 #workspace #center .ph #paperInfo{max-width:70%}
+body.pad19 #workspace #centerTitle{flex-shrink:0}
+body.pad19 #workspace #left .ph,body.pad19 #railRight{touch-action:pan-y}
+body.pad19 #workspace #grid.shutRight #right #railRight{touch-action:none}
+
+#weekShortcut20{min-width:0;max-width:36%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:0 1 auto}
+body.manage #weekShortcut20,#weekShortcut20[hidden]{display:none}
+#weekShortcut20:not([hidden])+#paperInfo{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body dialog.manage14.planDialog20{width:min(740px,94vw);max-width:94vw;max-height:88dvh;overflow:auto;text-align:left;overscroll-behavior:contain}
+.top20,.goalFields20,#weeks20,.commit20,.goalRow20,.task20{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.top20 button,.planDialog20 button,.planDialog20 select,.planDialog20 input:not([type=checkbox]){min-height:38px}
+.goalFields20 .input,#weeks20 label{flex:1 1 94px;min-width:0;margin:0}
+.planDialog20 .input>*:not([type=checkbox]),#weeks20 input{width:100%;min-width:0}
+.planDialog20 :is(input:not([type=checkbox]),select){border:1px solid var(--line);border-radius:8px;padding:6px;color:inherit;background:var(--paper,#fff)}
+.planDialog20 small,.summary20 small,.task20 b{display:block;line-height:1.65;overflow-wrap:anywhere}
+#weeks20 label{font-size:13px}
+.goal20,.summary20,.task20,.goalRow20,.goalBadge20{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.goal20 .goalBadge20{border:0;padding:0}
+.goal20 .row,.task20 .row{justify-content:flex-end;flex-wrap:wrap}
+.task20>div:first-child{flex:1 1 180px}
+.goalRow20{margin:0}
+.goalRow20 [data-part20=id]{flex:1 1 146px;min-width:100px;max-width:100%}
+.goalRow20 [data-part20=qty]{width:70px}
+.goalRow20 .sources20{flex-basis:100%}
+.sources20{font-size:13px;max-height:160px;overflow:auto;padding:6px;line-height:1.8}
+.sources20 summary{cursor:pointer;color:var(--accent)}
+.task20 progress,.summary20 progress,.goalBadge20 progress{height:7px;width:100%;accent-color:var(--accent,#34796c)}
+.commit20{position:sticky;bottom:0;justify-content:space-between;background:var(--paper,#fff);padding:8px}
+.commit20 span{flex:1;min-width:0;font-size:13px}
+.libraryLink20{font-size:13px}
+.libraryList20{line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.weekly20{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 10px}
+.weekly20 button:last-child{margin-left:auto}
+
+body dialog.manage14.planDialog20{background:var(--canvas);color:var(--ink);border:1px solid var(--edge)}
+.planDialog20 .goalRow20 :is(input,select){width:auto;margin:0;min-width:0;background:var(--sheet);font:inherit}
+.planDialog20 .goalRow20 label{display:flex;align-items:center;gap:4px}
+.planDialog20 .goalRow20 input[type=number]{width:64px}
+.planDialog20 .goalRow20 input[type=date]{width:146px}
+.planDialog20 .goalRow20 [data-part20=id]{flex:1 1 160px}
+.planDialog20 input[type=checkbox]{display:inline-block;vertical-align:middle;width:19px;height:19px;margin:0;accent-color:var(--jade)}
+.planDialog20 .top20 label{padding:9px 13px;border-radius:8px;background:var(--wash)}
+.planDialog20 .commit20{bottom:-20px;background:var(--canvas);border-top:1px solid var(--line);margin-bottom:-12px}
+.planDialog20 #summaryGoal20,.planDialog20 .libraryList20{padding:12px;background:var(--wash);border-radius:8px;color:var(--jade)}
+.planDialog20 .goal20{border:0;border-radius:10px;background:var(--wash);padding:8px 14px;margin:8px 0}
+.planDialog20 #weeks20 small{color:var(--dim)}
+.task20 progress,.summary20 progress,.goalBadge20 progress{accent-color:var(--jade);border:none;background:var(--line);border-radius:4px;overflow:hidden}
+:is(.task20,.summary20,.goalBadge20) progress::-webkit-progress-bar{background:var(--line)}
+:is(.task20,.summary20,.goalBadge20) progress::-webkit-progress-value{background:var(--jade)}
+@media(max-width:640px){
+ .planDialog20 .goalRow20 [data-part20=id]{flex:1 1 70%}
+ .planDialog20 .goalRow20 input[type=date]{width:130px}
+ .planDialog20 .spaced{flex-wrap:wrap}
+}
