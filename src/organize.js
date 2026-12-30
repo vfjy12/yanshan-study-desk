@@ -53,7 +53,10 @@ function filterList18(search=''){
   const bank=d.sheet==='题库',label=bank?r.title:title18(r);
   const detail=bank?[r.region,r.year,r.variant,r.rows.length+' 题'].filter(Boolean).join(' · '):(i+1)+'　'+r.kind;
   if(!compact12(detail+label).includes(compact12(search)))return;
-  if(result.length<d.limit)result.push(tButton18((bank?'paper:':'pick:')+i,'<span><small>'+esc(detail)+'</small>'+esc(label)+'</span>',!bank&&i===d.at?'item18 on18':'item18'));
+  if(result.length<d.limit){
+   const info='<span><small>'+esc(detail)+'</small>'+esc(label)+'</span>';
+   result.push(bank?'<div class="paperCard19">'+info+'<div>'+tButton18('paper:'+i,'看 / 听复习','thin18')+tButton18('start19:'+i,'三模式做题','on18')+'</div></div>':tButton18('pick:'+i,info,i===d.at?'item18 on18':'item18'))
+  }
   else if(result.length===d.limit)result.push(tButton18('more','继续显示','item18'))
  });
  list.innerHTML=result.join('')||'<p>'+(!search&&d.sheet==='题库'?'未找到试卷。请确认「题库」中的 Markdown 题目已同步并完成索引。':'没有匹配的内容。')+'</p>'
@@ -83,7 +86,14 @@ async function drawer18(name){
 async function tap18(key,button){
  const d=touch18,[op,v]=key.split(':'),index=+v;
  switch(op){
-  case 'desk':show18('desk');return;
+  case 'plan19':show18('desk');day=today();enter6('agenda','plan');return;
+  case 'start19':{
+   const group=d.bank[index];if(!group)return;
+   show18('desk');if(space)leaveStudio();await loadBankGroups18();
+   const current=bankGroups19('paper').find(g=>g.id===group.id)||group;
+   bankSetQuestions18(current.rows,current.title,current.id);return
+  }
+  case 'desk':show18('desk');if(space)leaveStudio();return;
   case 'today':todayDeck18();return;
   case '题库':case '范围':case '记录':case '目录':case '笔记':return drawer18(op);
   case 'refresh':d.bank=null;return drawer18('题库');

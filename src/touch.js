@@ -52,6 +52,28 @@ function initTouch18(){
  touch18.rate=db.speed17||1;touch18.gap=db.gap17??3;
  show18(boot18.mode)
 }
+function cardRail19(){
+ const side=$('#aside18');
+ const b=document.createElement('button');
+ b.id='cardRail19';b.type='button';b.setAttribute('aria-controls','aside18');
+ side.before(b);
+ const update=open=>{
+  touch18.aside19=open;
+  side.parentElement.classList.toggle('showNotes19',open);
+  b.setAttribute('aria-expanded',String(open));
+  b.setAttribute('aria-label',open?'收起本卡笔记':'展开本卡笔记');
+  b.textContent=open?'› 收起':'‹ 笔记'
+ };
+ let x=null,swiped=false;
+ b.onpointerdown=e=>{swiped=false;x=e.clientX;b.setPointerCapture(e.pointerId)};
+ b.onpointerup=e=>{
+  if(x!==null&&Math.abs(e.clientX-x)>16){swiped=true;update(e.clientX<x)}
+  x=null
+ };
+ b.onpointercancel=()=>x=null;
+ b.onclick=()=>{if(!swiped)update(!touch18.aside19);swiped=false};
+ update(!!touch18.aside19)
+}
 function todayDeck18(){
  const rows=[...bankDue18(),...todayRows17()];
  if(rows.length)return setDeck18(rows,'今日到期与计划');
@@ -101,7 +123,7 @@ async function drawTouch18(auto=false){
  if(d.mode==='desk')return;
  const root=$('#touch18'),r=live18(),listen=d.tab==='phone';
  root.dataset.device=d.mode;
- root.innerHTML='<div class="hero18"><div><b>砚山研习台</b><small>'+shortDate17(today())+' · 周'+weekNames17[weekday17(today())]+'</small></div>'+tButton18('desk','电脑端','thin18')+'</div>'+
+ root.innerHTML='<div class="hero18"><div><b>砚山研习台</b><small>'+shortDate17(today())+' · 周'+weekNames17[weekday17(today())]+'</small></div>'+'<div>'+tButton18('plan19','计划','thin18')+tButton18('desk','三模式','thin18')+'</div>'+'</div>'+
  '<div class="tabs18">'+tButton18('today','今日')+tButton18('题库','题库')+tButton18('范围','范围')+tButton18('记录','记录')+tButton18('目录',ico18('list')+' 目录')+'</div>'+
  '<div class="split18"><div class="study18"><div class="meta18"><span>'+esc(d.name)+'</span><small>'+Math.min(d.at+1,d.rows.length)+' / '+d.rows.length+'</small></div>'+
  '<div class="line18"><i style="width:'+(100*Math.min(d.rows.length,d.at+(d.seen?1:0))/Math.max(1,d.rows.length))+'%"></i></div>'+
@@ -112,7 +134,7 @@ async function drawTouch18(auto=false){
   $('#content18').innerHTML='<div class="finished18"><h2>'+(d.rows.length?'本轮结束':'暂无卡片')+'</h2><p>'+count18()+'</p>'+(d.rows.length?tButton18('restart','再来一轮','cta18'):'')+tButton18('范围','选择复习范围')+tButton18('题库','打开题库')+'</div>';
   $('#aside18').innerHTML=list18('记录');return
  }
- if($('#aside18').offsetWidth)notes18($('#aside18'));
+ if(d.mode==='pad'){notes18($('#aside18'));cardRail19()}
  try{
   if(!d.loaded){
    if(r.kind==='库内题目'){
@@ -120,7 +142,7 @@ async function drawTouch18(auto=false){
     const plain=arr=>arr.map(a=>a.text||'此处有图片').join('。');
     d.loaded={title:z.title,front:face18(z.front),back:face18(z.back),say:[z.title+'。'+plain(z.front),plain(z.back)]}
    }else{
-    const z=reviewItem17(r),fig=z.q&&(r.target==='4'||z.q.diagram);
+    const z=reviewItem17(r),fig=z.q&&(z.q.demoRotation||z.q.diagram);
     d.loaded={title:z.title,front:(fig?puzzleSVG(+r.target):'')+esc(fig?z.front.split('\n').slice(1).join('\n'):z.front),back:esc(z.back)+boardReview16(r.kind,r.target),say:[z.title+'。'+z.front,z.back]}
    }
   }

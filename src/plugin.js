@@ -32,7 +32,7 @@ class StudyView extends ItemView{
    };
    win.addEventListener('message',this.receive);
    this.startTimer=setTimeout(()=>{if(!this.ready){busy.remove();this.warning('工作台未能启动，请重新打开视图并检查 Obsidian 版本。')}},18000);
-   frame.srcdoc=PAGE.replace('/*YSD_BOOT*/null',()=>jsonLiteral({study:this.record.study,mode:this.mode}))
+   frame.srcdoc=PAGE.replace('/*YSD_BOOT*/null',()=>jsonLiteral({study:this.record.study,mode:this.mode,tablet:modeFor()==='pad'}))
   }catch(err){busy.remove();this.warning('无法打开砚山研习台。'+err.message)}
  }
  display(mode){
